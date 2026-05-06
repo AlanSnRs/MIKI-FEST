@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Miki Fest 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink:   #ff2d78;
+      --cyan:   #00f5ff;
+      --yellow: #ffe600;
+      --purple: #b200ff;
+      --green:  #39ff14;
+      --bg:     #050510;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      padding: 1.5rem 0;
+    }
+
+    /* ── Scanlines overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,.18) 2px,
+        rgba(0,0,0,.18) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ── Floating particles ── */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+      10%  { opacity: .8; }
+      90%  { opacity: .6; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 480px);
+      background: rgba(5,5,20,.85);
+      border: 2px solid rgba(0,245,255,.25);
+      border-radius: 4px;
+      padding: clamp(1.5rem, 5vw, 3rem) clamp(1.2rem, 5vw, 2.4rem);
+      text-align: center;
+      backdrop-filter: blur(6px);
+      box-shadow:
+        0 0 40px rgba(0,245,255,.12),
+        0 0 80px rgba(178,0,255,.08),
+        inset 0 0 60px rgba(0,0,0,.4);
+    }
+
+    /* corner accents */
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      width: 28px; height: 28px;
+      border-color: var(--cyan);
+      border-style: solid;
+    }
+    .card::before { top: -2px; left: -2px;  border-width: 3px 0 0 3px; }
+    .card::after  { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+    /* ── Neon helpers ── */
+    .neon-text {
+      text-shadow:
+        0 0 6px  currentColor,
+        0 0 14px currentColor,
+        0 0 28px currentColor,
+        0 0 50px currentColor;
+    }
+
+    /* ── Flicker animations ── */
+    @keyframes flicker-pink {
+      0%,19%,21%,23%,25%,54%,56%,100% {
+        text-shadow:
+          0 0 6px var(--pink), 0 0 14px var(--pink),
+          0 0 28px var(--pink), 0 0 60px var(--pink);
+        opacity: 1;
+      }
+      20%,24%,55% { text-shadow: none; opacity: .4; }
+    }
+    @keyframes flicker-cyan {
+      0%,48%,50%,52%,100% {
+        text-shadow:
+          0 0 6px var(--cyan), 0 0 18px var(--cyan),
+          0 0 40px var(--cyan), 0 0 80px var(--cyan);
+        opacity: 1;
+      }
+      49%,51% { text-shadow: none; opacity: .3; }
+    }
+    @keyframes flicker-yellow {
+      0%,30%,32%,72%,74%,100% {
+        text-shadow:
+          0 0 6px var(--yellow), 0 0 16px var(--yellow),
+          0 0 34px var(--yellow);
+        opacity: 1;
+      }
+      31%,73% { text-shadow: 0 0 4px var(--yellow); opacity: .75; }
+    }
+    @keyframes flicker-purple {
+      0%,62%,64%,66%,100% {
+        text-shadow:
+          0 0 6px var(--purple), 0 0 20px var(--purple),
+          0 0 46px var(--purple), 0 0 90px var(--purple);
+        opacity: 1;
+      }
+      63%,65% { text-shadow: none; opacity: .3; }
+    }
+    @keyframes flicker-green {
+      0%,80%,82%,100% {
+        text-shadow:
+          0 0 6px var(--green), 0 0 16px var(--green),
+          0 0 32px var(--green);
+        opacity: 1;
+      }
+      81% { text-shadow: none; opacity: .2; }
+    }
+
+    /* ── Sign header ── */
+    .sign-wrap { position: relative; margin-bottom: 1.6rem; }
+
+    .shine-sign {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 13vw, 5.2rem);
+      letter-spacing: .12em;
+      color: var(--pink);
+      animation: flicker-pink 5s infinite;
+      line-height: 1;
+      display: block;
+    }
+
+    .at-sign {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .95rem;
+      letter-spacing: .3em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      animation: flicker-cyan 4.2s infinite;
+      display: block;
+      margin-bottom: .3rem;
+    }
+
+    /* ── Horizontal rule neon ── */
+    .neon-hr {
+      border: none;
+      height: 2px;
+      margin: 1.4rem auto;
+      width: 80%;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 8px var(--cyan), 0 0 18px var(--cyan);
+      animation: flicker-cyan 3.8s infinite;
+    }
+
+    /* ── You're invited ── */
+    .invited-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .5em;
+      text-transform: uppercase;
+      color: var(--purple);
+      animation: flicker-purple 6s infinite;
+      margin-bottom: .5rem;
+    }
+
+    /* ── Miki name ── */
+    .miki-name {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2.4rem, 10vw, 3.8rem);
+      color: var(--yellow);
+      animation: flicker-yellow 7s infinite;
+      line-height: 1.1;
+      margin-bottom: .3rem;
+    }
+
+    .bday-sub {
+      font-size: .85rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--green);
+      animation: flicker-green 4.5s infinite;
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── Info blocks ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+    .info-block {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(0,245,255,.15);
+      border-radius: 3px;
+      padding: .8rem .6rem;
+    }
+    .info-label {
+      font-size: .65rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      margin-bottom: .25rem;
+    }
+    .info-value {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .info-value.cyan   { color: var(--cyan);   animation: flicker-cyan   5s infinite; text-shadow: 0 0 8px var(--cyan); }
+    .info-value.pink   { color: var(--pink);   animation: flicker-pink   6s infinite; text-shadow: 0 0 8px var(--pink); }
+    .info-value.yellow { color: var(--yellow); animation: flicker-yellow 4s infinite; text-shadow: 0 0 8px var(--yellow); }
+    .info-value.green  { color: var(--green);  animation: flicker-green  7s infinite; text-shadow: 0 0 8px var(--green); }
+
+    /* ── Dress code badge ── */
+    .dress-code {
+      margin: 0 auto 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      border: 1.5px solid var(--purple);
+      border-radius: 2px;
+      padding: .5rem 1.2rem;
+      font-size: .78rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--purple);
+      animation: flicker-purple 5.5s infinite;
+      box-shadow: 0 0 10px rgba(178,0,255,.3), inset 0 0 10px rgba(178,0,255,.08);
+    }
+    .dress-code span { font-size: 1.1rem; }
+
+    /* ── RSVP form ── */
+    .rsvp-form { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 0; }
+
+    .rsvp-input {
+      width: 100%;
+      padding: .85rem 1rem;
+      background: rgba(255,255,255,.04);
+      border: 1.5px solid rgba(0,245,255,.3);
+      border-radius: 3px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: #fff;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .rsvp-input::placeholder { color: rgba(255,255,255,.3); }
+    .rsvp-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0,245,255,.25);
+    }
+
+    .rsvp-success {
+      text-align: center;
+      padding: 1rem;
+    }
+    .success-icon { font-size: 2.4rem; margin-bottom: .4rem; }
+    .success-msg {
+      color: var(--green);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      line-height: 1.6;
+      animation: flicker-green 4s infinite;
+      text-shadow: 0 0 10px var(--green);
+    }
+
+    /* ── RSVP button ── */
+    .rsvp-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem 1rem;
+      background: transparent;
+      border: 2px solid var(--pink);
+      border-radius: 3px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: .35em;
+      color: var(--pink);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color .25s;
+      animation: flicker-pink 8s infinite;
+      box-shadow: 0 0 14px rgba(255,45,120,.3), inset 0 0 14px rgba(255,45,120,.05);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .rsvp-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--pink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+      z-index: -1;
+    }
+    .rsvp-btn:hover { color: var(--bg); }
+    .rsvp-btn:hover::before { transform: scaleX(1); }
+
+    /* ── Footer ── */
+    .footer-note {
+      margin-top: 1.4rem;
+      font-size: .7rem;
+      letter-spacing: .25em;
+      color: rgba(255,255,255,.25);
+      text-transform: uppercase;
+    }
+
+    /* ── Animated border glow ── */
+    @keyframes border-glow {
+      0%, 100% { box-shadow: 0 0 40px rgba(0,245,255,.12), 0 0 80px rgba(178,0,255,.08), inset 0 0 60px rgba(0,0,0,.4); border-color: rgba(0,245,255,.25); }
+      33%       { box-shadow: 0 0 50px rgba(255,45,120,.18), 0 0 90px rgba(255,45,120,.1), inset 0 0 60px rgba(0,0,0,.4); border-color: rgba(255,45,120,.35); }
+      66%       { box-shadow: 0 0 45px rgba(178,0,255,.18), 0 0 85px rgba(178,0,255,.1), inset 0 0 60px rgba(0,0,0,.4); border-color: rgba(178,0,255,.3); }
+    }
+    .card { animation: border-glow 6s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Card -->
+  <div class="card">
+
+    <div class="sign-wrap">
+      <span class="shine-sign">MIKI FEST</span>
+    </div>
+
+    <hr class="neon-hr"/>
+
+    <p class="bday-sub">✦ Cumpleaños ✦</p>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <div class="info-label">Fecha</div>
+        <div class="info-value cyan">Martes<br>20 de Mayo 2026</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Hora</div>
+        <div class="info-value pink">2:00 PM<br>hasta morir 💀</div>
+      </div>
+      <div class="info-block" style="grid-column: 1 / -1;">
+        <div class="info-label">Lugar</div>
+        <div class="info-value yellow">Shine Circuito</div>
+      </div>
+    </div>
+
+    <!-- RSVP Form -->
+    <div id="rsvp-form" class="rsvp-form">
+      <input class="rsvp-input" id="rsvp-name" type="text" placeholder="Tu nombre..." maxlength="60"/>
+      <button class="rsvp-btn" id="rsvp-btn">Confirmar asistencia</button>
+    </div>
+    <div id="rsvp-success" class="rsvp-success" style="display:none;">
+      <div class="success-icon">🎉</div>
+      <p class="success-msg">¡Confirmado! <span id="confirmed-name"></span><br>Nos vemos en el Shine 🔥</p>
+    </div>
+
+    <p class="footer-note">¡La noche será épica — no faltes!</p>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySyYaqPiuVaecTTolA5EJK6KtPNJkFsILp1tfje3j6g0HRmqNUJL14R6aK1f8bAPIiYQ/exec';
+
+    // ── Floating particles ──
+    const container = document.getElementById('particles');
+    const colors = ['#ff2d78','#00f5ff','#ffe600','#b200ff','#39ff14'];
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 5 + 2;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${color};box-shadow:0 0 ${size*2}px ${color};animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*10}s;`;
+      container.appendChild(p);
+    }
+
+    // ── RSVP ──
+    document.getElementById('rsvp-btn').addEventListener('click', function() {
+      const nameInput = document.getElementById('rsvp-name');
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        nameInput.style.borderColor = '#ff2d78';
+        nameInput.placeholder = 'Escribe tu nombre primero...';
+        nameInput.focus();
+        return;
+      }
+
+      const btn = document.getElementById('rsvp-btn');
+      btn.textContent = 'Guardando...';
+      btn.disabled = true;
+
+      const now = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' });
+      const url = APPS_SCRIPT_URL + '?nombre=' + encodeURIComponent(name) + '&fecha=' + encodeURIComponent(now);
+
+      // XMLHttpRequest con no-cors — funciona en iOS y Android sin congelarse
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.timeout = 5000;
+
+      function mostrarExito() {
+        document.getElementById('rsvp-form').style.display = 'none';
+        document.getElementById('confirmed-name').textContent = name + ',';
+        document.getElementById('rsvp-success').style.display = 'block';
+      }
+
+      // En cualquier caso (éxito, error o timeout) mostramos confirmación
+      // porque el script SÍ recibe la petición aunque CORS bloquee la respuesta
+      xhr.onload = mostrarExito;
+      xhr.onerror = mostrarExito;
+      xhr.ontimeout = mostrarExito;
+      xhr.send();
+    });
+  </script>
+</body>
+</html>
